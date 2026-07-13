@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Profile — Hit Sync{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">PLAYER PROFILE</p>
+    <h1>{% if first_setup %}Set up your profile{% else %}Edit your profile{% endif %}</h1>
+    {% if first_setup %}
+      <p class="muted">Add your tennis information so Hit Sync can recommend compatible players.</p>
+    {% endif %}
+  </div>
+</div>
+<form method="post" class="panel stack">
+  <div class="form-grid">
+    <label>Full name<input name="full_name" value="{{ g.user.full_name }}" required></label>
+    <label>Age<input type="number" min="10" max="100" name="age" value="{{ g.user.age or '' }}"></label>
+    <label>Gender
+      <select name="gender">
+        <option value="">Prefer not to say</option>
+        {% for option in ['Male','Female','Nonbinary','Other'] %}
+          <option {% if g.user.gender == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>City<input name="city" value="{{ g.user.city or '' }}" placeholder="Dallas"></label>
+    <label>State<input name="state" value="{{ g.user.state or '' }}" placeholder="TX"></label>
+    <label>UTR<input type="number" step="0.01" min="1" max="16.5" name="utr" value="{{ g.user.utr or '' }}"></label>
+    <label>WTN<input type="number" step="0.1" min="1" max="40.9" name="wtn" value="{{ g.user.wtn or '' }}"></label>
+    <label>Handedness
+      <select name="handedness">
+        <option value="">Select</option>
+        {% for option in ['Right-handed','Left-handed','Ambidextrous'] %}
+          <option {% if g.user.handedness == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Preferred surface
+      <select name="preferred_surface">
+        <option value="">Any</option>
+        {% for option in ['Hard','Clay','Grass','Indoor'] %}
+          <option {% if g.user.preferred_surface == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Preferred practice
+      <select name="play_type">
+        <option value="">Any</option>
+        {% for option in ['Competitive singles','Casual hitting','Doubles','Drills','Serve practice','Fitness'] %}
+          <option {% if g.user.play_type == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <label>Bio<textarea name="bio" rows="4" placeholder="Tell players what kind of practice you are looking for.">{{ g.user.bio or '' }}</textarea></label>
+  <button class="button" type="submit">Save profile</button>
+</form>
+{% endblock %}

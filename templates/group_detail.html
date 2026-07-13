@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }} — Hit Sync{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">PRACTICE GROUP</p><h1>{{ group.name }}</h1></div></div>
+<div class="two-column">
+<section class="panel">
+  <h2>Members</h2>
+  {% for member in members %}
+  <div class="list-row"><div><strong>{{ member.full_name }}</strong><p>UTR {{ member.utr or '—' }} · {{ member.city or 'City not listed' }}</p></div></div>
+  {% endfor %}
+</section>
+<section class="panel">
+  <h2>Add an accepted friend</h2>
+  {% if available_friends %}
+  <form method="post" action="{{ url_for('add_group_member', group_id=group.id) }}" class="stack">
+    <select name="user_id">
+      {% for friend in available_friends %}<option value="{{ friend.id }}">{{ friend.full_name }}</option>{% endfor %}
+    </select>
+    <button class="button" type="submit">Add to group</button>
+  </form>
+  {% else %}<p class="muted">All accepted friends are already in this group.</p>{% endif %}
+</section>
+</div>
+{% endblock %}
